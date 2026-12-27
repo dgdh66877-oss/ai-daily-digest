@@ -1,3 +1,9 @@
+import { EnvHttpProxyAgent, setGlobalDispatcher } from 'undici';
+
+try {
+  setGlobalDispatcher(new EnvHttpProxyAgent());
+} catch {}
+
 export const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 AI-Daily-Digest/0.1';
 
 export interface FetchOptions {
