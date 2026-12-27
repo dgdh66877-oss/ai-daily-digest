@@ -5,9 +5,13 @@ on:
     # UTC 00:00 = 北京时间 08:00
     - cron: '0 0 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
   models: read
 
 concurrency:
@@ -46,12 +50,15 @@ jobs:
       - name: Validate generated data
         run: npm run validate:data
 
-      - name: 部署到 Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'ai-daily-digest' }}
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
       - name: 提交当日数据到仓库
         run: |
@@ -64,3 +71,14 @@ jobs:
             git commit -m "chore: daily digest $(date -u +%F)"
             git push
           fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

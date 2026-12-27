@@ -2,6 +2,7 @@
 import { CATEGORY_LABELS, type Category } from '../../scripts/lib/types';
 import type { Digest } from '../../scripts/lib/types';
 import { formatDateTime } from '../lib/format';
+import { withBase } from '../lib/url';
 import DailyBrief from './DailyBrief.astro';
 import FilterBar from './FilterBar.astro';
 import NewsCard from './NewsCard.astro';
@@ -62,7 +63,7 @@ const generated = formatDateTime(digest.generatedAt);
     <div class="card side-card">
       <h2>
         💰 免费额度 / 活动
-        <a href="/promos/">查看全部 →</a>
+        <a href={withBase('/promos/')}>查看全部 →</a>
       </h2>
       {sidePromos.length === 0 && <p class="note">暂无活动信息</p>}
       {

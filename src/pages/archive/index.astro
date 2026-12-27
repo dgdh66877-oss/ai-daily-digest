@@ -2,6 +2,7 @@
 import Layout from '../../components/Layout.astro';
 import { listDates, loadDigest } from '../../lib/data';
 import { weekdayZh } from '../../lib/format';
+import { withBase } from '../../lib/url';
 
 const entries = listDates()
   .map((date) => {
@@ -23,7 +24,7 @@ const entries = listDates()
       <ul class="archive-list">
         {entries.map((e) => (
           <li>
-            <a class="card" href={`/archive/${e.date}/`}>
+            <a class="card" href={withBase(`/archive/${e.date}/`)}>
               <div>
                 <div class="d">{e.date} {weekdayZh(e.date)}</div>
                 {e.highlight && <div class="h">{e.highlight}</div>}

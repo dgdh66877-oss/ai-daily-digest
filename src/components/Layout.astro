@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { withBase } from '../lib/url';
 
 interface Props {
   title: string;
@@ -15,16 +16,16 @@ const { title, active } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content="每天自动汇总 AI 资讯与免费 API 额度活动，中文摘要，一站看完。" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
   </head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/">AI <span>每日速览</span></a>
+        <a class="brand" href={withBase('/')}>AI <span>每日速览</span></a>
         <nav>
-          <a href="/" class:list={[{ active: active === 'home' }]}>今日</a>
-          <a href="/archive/" class:list={[{ active: active === 'archive' }]}>归档</a>
-          <a href="/promos/" class:list={[{ active: active === 'promos' }]}>免费额度</a>
+          <a href={withBase('/')} class:list={[{ active: active === 'home' }]}>今日</a>
+          <a href={withBase('/archive/')} class:list={[{ active: active === 'archive' }]}>归档</a>
+          <a href={withBase('/promos/')} class:list={[{ active: active === 'promos' }]}>免费额度</a>
         </nav>
       </div>
     </header>

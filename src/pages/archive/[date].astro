@@ -3,6 +3,7 @@ import Layout from '../../components/Layout.astro';
 import DigestView from '../../components/DigestView.astro';
 import { listDates, loadDigest } from '../../lib/data';
 import { weekdayZh } from '../../lib/format';
+import { withBase } from '../../lib/url';
 
 export function getStaticPaths() {
   const dates = listDates();
@@ -24,7 +25,7 @@ const d = digest!;
   <DigestView digest={d} />
 
   <nav class="pager">
-    {older ? <a href={`/archive/${older}/`}>← 更早一期（{older}）</a> : <span></span>}
-    {newer ? <a href={`/archive/${newer}/`}>更新一期（{newer}）→</a> : <span></span>}
+    {older ? <a href={withBase(`/archive/${older}/`)}>← 更早一期（{older}）</a> : <span></span>}
+    {newer ? <a href={withBase(`/archive/${newer}/`)}>更新一期（{newer}）→</a> : <span></span>}
   </nav>
 </Layout>
