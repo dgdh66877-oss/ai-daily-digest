@@ -1,0 +1,95 @@
+---
+import { CATEGORY_LABELS, type Category } from '../../scripts/lib/types';
+import type { Digest } from '../../scripts/lib/types';
+import { formatDateTime } from '../lib/format';
+import DailyBrief from './DailyBrief.astro';
+import FilterBar from './FilterBar.astro';
+import NewsCard from './NewsCard.astro';
+import PromoCard from './PromoCard.astro';
+
+interface Props {
+  digest: Digest;
+}
+const { digest } = Astro.props;
+
+// 统计当前页面里实际出现的分类与来源
+const catCount = new Map<string, number>();
+const srcCount = new Map<string, { name: string; count: number }>();
+for (const it of digest.items) {
+  catCount.set(it.category, (catCount.get(it.category) ?? 0) + 1);
+  const s = srcCount.get(it.sourceId) ?? { name: it.source, count: 0 };
+  s.count++;
+  srcCount.set(it.sourceId, s);
+}
+const categories = [...catCount.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .map(([value, count]) => ({ value, label: CATEGORY_LABELS[value as Category] ?? '其他', count }));
+const sources = [...srcCount.entries()]
+  .sort((a, b) => b[1].count - a[1].count)
+  .map(([id, v]) => ({ id, name: v.name, count: v.count }));
+
+const sidePromos = digest.deals
+  .filter((p) => p.kind === 'official' && p.status !== 'expired')
+  .slice(0, 6);
+const generated = formatDateTime(digest.generatedAt);
+---
+
+<DailyBrief highlights={digest.highlights} />
+
+{
+  !digest.llm.enabled && (
+    <div class="notice">
+      今日未配置摘要模型：英文源保留原文，摘要为原文截取。配置 LLM 后可自动翻译并生成中文摘要。
+    </div>
+  )
+}
+
+<div class="layout">
+  <section>
+    <FilterBar categories={categories} sources={sources} />
+    <div class="news-list" id="news-list">
+      {digest.items.map((item) => <NewsCard item={item} />)}
+    </div>
+    <div class="card empty" id="news-empty" hidden>没有符合条件的资讯，换个筛选条件试试。</div>
+    {
+      digest.items.length === 0 && (
+        <div class="card empty">今天没有采集到符合条件的资讯（可能所有源都抓取失败或没有新内容）。</div>
+      )
+    }
+  </section>
+
+  <aside class="sidebar">
+    <div class="card side-card">
+      <h2>
+        💰 免费额度 / 活动
+        <a href="/promos/">查看全部 →</a>
+      </h2>
+      {sidePromos.length === 0 && <p class="note">暂无活动信息</p>}
+      {
+        sidePromos.map((p) => (
+          <div class="side-promo">
+            <div class="name">{p.platform}</div>
+            <div class="offer">{p.offer.length > 42 ? p.offer.slice(0, 42) + '…' : p.offer}</div>
+            <div class="row">
+              <span class={`badge ${p.status === 'active' ? 'badge-green' : p.status === 'ending' ? 'badge-yellow' : 'badge-gray'}`}>
+                {p.status === 'active' ? '可领' : p.status === 'ending' ? '即将截止' : '待确认'}
+              </span>
+              {p.changed && <span class="badge badge-yellow">有更新</span>}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="card side-card">
+      <h2>📊 本期数据</h2>
+      <p class="note">
+        资讯 {digest.stats.itemCount} 条（原始 {digest.stats.rawCount} 条）<br />
+        源：成功 {digest.stats.sourcesOk} 个，失败 {digest.stats.sourcesFailed} 个<br />
+        {digest.stats.failedSources && digest.stats.failedSources.length > 0 && <>失败源：{digest.stats.failedSources.join('、')}<br /></>}
+        摘要：{digest.llm.note || (digest.llm.enabled ? '已启用摘要模型' : '未配置摘要模型')}<br />
+        生成时间：{generated}（北京时间）
+      </p>
+    </div>
+  </aside>
+</div>

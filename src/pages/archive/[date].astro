@@ -1,0 +1,30 @@
+---
+import Layout from '../../components/Layout.astro';
+import DigestView from '../../components/DigestView.astro';
+import { listDates, loadDigest } from '../../lib/data';
+import { weekdayZh } from '../../lib/format';
+
+export function getStaticPaths() {
+  const dates = listDates();
+  return dates
+    .map((date, i) => ({ params: { date }, props: { digest: loadDigest(date), newer: dates[i - 1] ?? null, older: dates[i + 1] ?? null } }))
+    .filter((p) => p.props.digest !== null);
+}
+
+const { digest, newer, older } = Astro.props;
+const d = digest!;
+---
+
+<Layout title={`AI 每日速览 · ${d.date}`} active="archive">
+  <div class="page-head">
+    <h1>AI 每日速览</h1>
+    <div class="meta">{d.date} {weekdayZh(d.date)}</div>
+  </div>
+
+  <DigestView digest={d} />
+
+  <nav class="pager">
+    {older ? <a href={`/archive/${older}/`}>← 更早一期（{older}）</a> : <span></span>}
+    {newer ? <a href={`/archive/${newer}/`}>更新一期（{newer}）→</a> : <span></span>}
+  </nav>
+</Layout>

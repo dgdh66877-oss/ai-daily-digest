@@ -1,0 +1,74 @@
+---
+interface Props {
+  categories: { value: string; label: string; count: number }[];
+  sources: { id: string; name: string; count: number }[];
+}
+const { categories, sources } = Astro.props;
+---
+
+<div class="filter-bar">
+  <div class="cats" role="group" aria-label="按分类筛选">
+    <button class="chip active" data-cat="all">全部</button>
+    {
+      categories.map((c) => (
+        <button class="chip" data-cat={c.value}>
+          {c.label} <span class="n">{c.count}</span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="controls">
+    <select id="source-filter" aria-label="按来源筛选">
+      <option value="all">全部来源</option>
+      {sources.map((s) => <option value={s.id}>{s.name}（{s.count}）</option>)}
+    </select>
+    <input id="search-input" type="search" placeholder="搜索标题/摘要…" aria-label="搜索" />
+  </div>
+</div>
+<p class="filter-count" id="filter-count"></p>
+
+<script>
+  const list = document.getElementById('news-list');
+  if (list) {
+    const items = Array.from(list.querySelectorAll<HTMLElement>('[data-news-item]'));
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-bar .chip'));
+    const sourceSel = document.getElementById('source-filter') as HTMLSelectElement | null;
+    const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+    const countEl = document.getElementById('filter-count');
+    const emptyEl = document.getElementById('news-empty');
+
+    const state = { cat: 'all', source: 'all', q: '' };
+
+    const apply = () => {
+      let visible = 0;
+      for (const el of items) {
+        const okCat = state.cat === 'all' || el.dataset.category === state.cat;
+        const okSrc = state.source === 'all' || el.dataset.source === state.source;
+        const okQ = !state.q || (el.dataset.text ?? '').includes(state.q);
+        const show = okCat && okSrc && okQ;
+        el.hidden = !show;
+        if (show) visible++;
+      }
+      if (countEl) countEl.textContent = `共 ${items.length} 条，当前显示 ${visible} 条`;
+      if (emptyEl) emptyEl.hidden = visible !== 0 || items.length === 0;
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        state.cat = chip.dataset.cat ?? 'all';
+        apply();
+      });
+    });
+    sourceSel?.addEventListener('change', () => {
+      state.source = sourceSel.value;
+      apply();
+    });
+    searchInput?.addEventListener('input', () => {
+      state.q = searchInput.value.trim().toLowerCase();
+      apply();
+    });
+    apply();
+  }
+</script>

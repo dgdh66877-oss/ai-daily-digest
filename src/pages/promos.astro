@@ -1,0 +1,44 @@
+---
+import Layout from '../components/Layout.astro';
+import PromoCard from '../components/PromoCard.astro';
+import { loadDeals } from '../lib/data';
+
+const promos = loadDeals();
+const official = promos.filter((p) => p.kind === 'official');
+const community = promos.filter((p) => p.kind === 'community');
+const activeCount = official.filter((p) => p.status === 'active' || p.status === 'ending').length;
+const changedCount = promos.filter((p) => p.changed).length;
+---
+
+<Layout title="免费额度 / 活动 · AI 每日速览" active="promos">
+  <div class="page-head">
+    <h1>免费额度 / 薅 token 活动</h1>
+    <div class="meta">官方 {official.length} 个 · 社区 {community.length} 条 · 今日有更新 {changedCount} 条</div>
+  </div>
+
+  <div class="notice">
+    <strong>说明：</strong>「官方」条目来自各平台公开的免费层 / 新用户赠送 / 限时活动页面，每天自动抓取监控页面并在内容变化时标出「有更新」；「社区」条目来自社区汇总与讨论帖，<strong>未经逐条核实</strong>。额度、活动规则随时可能调整，<strong>领取前请以官方页面为准</strong>。
+  </div>
+
+  <h2 class="section-title">🟢 官方免费额度 / 活动 <small>{activeCount > 0 ? `当前可领 ${activeCount} 个` : `共 ${official.length} 个（待核实/待确认）`}</small></h2>
+  {
+    official.length === 0 ? (
+      <div class="card empty">还没有活动数据，运行 <code>npm run collect</code> 后生成。</div>
+    ) : (
+      <div class="promo-grid">
+        {official.map((p) => <PromoCard promo={p} />)}
+      </div>
+    )
+  }
+
+  <h2 class="section-title">🌐 社区汇总 / 讨论 <small>社区信息，请自行甄别</small></h2>
+  {
+    community.length === 0 ? (
+      <div class="card empty">暂无社区信息。</div>
+    ) : (
+      <div class="promo-grid">
+        {community.map((p) => <PromoCard promo={p} />)}
+      </div>
+    )
+  }
+</Layout>

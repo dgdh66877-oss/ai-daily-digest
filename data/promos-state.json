@@ -1,0 +1,46 @@
+{
+  "groq": {
+    "hash": "6532298354f4493b",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "openrouter-free": {
+    "hash": "91308a5f9fa2ae90",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "cloudflare-workers-ai": {
+    "hash": "69f5d96e13912dbb",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "github-models": {
+    "hash": "c99f5c56b9597ac8",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "together": {
+    "hash": "c350ea31528bcfdb",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "cerebras": {
+    "hash": "1b415277f1359ed2",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "deepseek": {
+    "hash": "e4555ee4333b9293",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "zhipu": {
+    "hash": "7fc9b3d11ce91e13",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "siliconflow": {
+    "hash": "7f6677e97f05990e",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "aliyun-bailian": {
+    "hash": "3d1902f2011435dc",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  },
+  "volcengine-ark": {
+    "hash": "935d742bb877f077",
+    "checkedAt": "2026-12-27T07:35:43.594Z"
+  }
+}

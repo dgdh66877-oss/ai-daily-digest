@@ -1,0 +1,31 @@
+---
+import Layout from '../components/Layout.astro';
+import DigestView from '../components/DigestView.astro';
+import { latestDigest } from '../lib/data';
+import { weekdayZh } from '../lib/format';
+
+const digest = latestDigest();
+---
+
+<Layout title={digest ? `AI 每日速览 · ${digest.date}` : 'AI 每日速览'} active="home">
+  {
+    digest ? (
+      <>
+        <div class="page-head">
+          <h1>AI 每日速览</h1>
+          <div class="meta">{digest.date} {weekdayZh(digest.date)} · 每天 08:00 更新</div>
+        </div>
+        <DigestView digest={digest} />
+      </>
+    ) : (
+      <>
+        <div class="page-head">
+          <h1>AI 每日速览</h1>
+        </div>
+        <div class="card empty">
+          <p>还没有数据。先在本地运行 <code>npm run collect</code> 采集一期，再执行 <code>npm run build</code>。</p>
+        </div>
+      </>
+    )
+  }
+</Layout>

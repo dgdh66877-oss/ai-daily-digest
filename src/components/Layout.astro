@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  active?: 'home' | 'archive' | 'promos';
+}
+const { title, active } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content="每天自动汇总 AI 资讯与免费 API 额度活动，中文摘要，一站看完。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">AI <span>每日速览</span></a>
+        <nav>
+          <a href="/" class:list={[{ active: active === 'home' }]}>今日</a>
+          <a href="/archive/" class:list={[{ active: active === 'archive' }]}>归档</a>
+          <a href="/promos/" class:list={[{ active: active === 'promos' }]}>免费额度</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>内容由脚本自动采集并生成中文摘要，可能存在误差；每条资讯均附原文链接，请以原文为准。</p>
+        <p>免费额度信息来自各平台官方页面与社区汇总，领取前请以官方最新规则为准。</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+---
+import Layout from '../../components/Layout.astro';
+import { listDates, loadDigest } from '../../lib/data';
+import { weekdayZh } from '../../lib/format';
+
+const entries = listDates()
+  .map((date) => {
+    const d = loadDigest(date);
+    return { date, count: d?.items.length ?? 0, highlight: d?.highlights?.[0] ?? '' };
+  })
+  .filter((e) => e.count > 0);
+---
+
+<Layout title="归档 · AI 每日速览" active="archive">
+  <div class="page-head">
+    <h1>往期归档</h1>
+    <div class="meta">共 {entries.length} 期</div>
+  </div>
+  {
+    entries.length === 0 ? (
+      <div class="card empty">还没有归档内容。</div>
+    ) : (
+      <ul class="archive-list">
+        {entries.map((e) => (
+          <li>
+            <a class="card" href={`/archive/${e.date}/`}>
+              <div>
+                <div class="d">{e.date} {weekdayZh(e.date)}</div>
+                {e.highlight && <div class="h">{e.highlight}</div>}
+              </div>
+              <div class="c">{e.count} 条资讯</div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Layout>

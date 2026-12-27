@@ -1,0 +1,267 @@
+[
+  {
+    "id": "groq",
+    "platform": "Groq",
+    "offer": "免费层可调用 Llama / Qwen / Whisper 等开源模型，有速率与每日请求限制",
+    "howToClaim": "注册 Groq Cloud 后在控制台创建 API Key",
+    "link": "https://console.groq.com/keys",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "免费层"
+    ]
+  },
+  {
+    "id": "openrouter-free",
+    "platform": "OpenRouter",
+    "offer": "当前有 18 个免费模型（如 prime-intellect/intellect-4:free、google/lyria-4、~recursive/flint-latest:free）",
+    "howToClaim": "注册后在 Models 页面筛选免费模型即可调用",
+    "link": "https://openrouter.ai/models?max_price=0",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "免费模型"
+    ]
+  },
+  {
+    "id": "cloudflare-workers-ai",
+    "platform": "Cloudflare Workers AI",
+    "offer": "每日免费配额（Neurons），超出后按量计费",
+    "howToClaim": "注册 Cloudflare 账号，在控制台开通 Workers AI",
+    "link": "https://dash.cloudflare.com/",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "每日免费"
+    ]
+  },
+  {
+    "id": "github-models",
+    "platform": "GitHub Models",
+    "offer": "用 GitHub 账号免费调用多种模型，有速率限制",
+    "howToClaim": "登录 GitHub Models 页面获取 Token 即可试用",
+    "link": "https://github.com/marketplace/models",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "免费层"
+    ]
+  },
+  {
+    "id": "together",
+    "platform": "Together AI",
+    "offer": "新注册赠送试用额度（以官网为准）",
+    "howToClaim": "注册账号后在设置页查看额度并创建 API Key",
+    "link": "https://api.together.ai/settings/api-keys",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "新用户赠送"
+    ]
+  },
+  {
+    "id": "cerebras",
+    "platform": "Cerebras Inference",
+    "offer": "提供免费层，有速率限制",
+    "howToClaim": "注册 Cerebras Cloud 后创建 API Key",
+    "link": "https://cloud.cerebras.ai/",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "免费层"
+    ]
+  },
+  {
+    "id": "deepseek",
+    "platform": "DeepSeek 开放平台",
+    "offer": "关注官网定价页的限时优惠与免费活动（以官网为准）",
+    "howToClaim": "注册开放平台账号后创建 API Key",
+    "link": "https://platform.deepseek.com/",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "国内"
+    ]
+  },
+  {
+    "id": "zhipu",
+    "platform": "智谱 BigModel",
+    "offer": "部分模型免费调用（如 GLM Flash 系列），新用户另有赠送额度",
+    "howToClaim": "注册 BigModel 开放平台，在控制台创建 API Key",
+    "link": "https://open.bigmodel.cn/",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "国内",
+      "免费模型"
+    ]
+  },
+  {
+    "id": "siliconflow",
+    "platform": "硅基流动 SiliconFlow",
+    "offer": "新用户赠送额度，部分开源模型免费调用",
+    "howToClaim": "注册后在控制台创建 API Key",
+    "link": "https://cloud.siliconflow.cn/",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "国内",
+      "新用户赠送"
+    ]
+  },
+  {
+    "id": "aliyun-bailian",
+    "platform": "阿里云百炼",
+    "offer": "新用户各模型有免费 token 额度（额度随模型不同）",
+    "howToClaim": "登录百炼控制台开通服务并创建 API Key",
+    "link": "https://bailian.console.aliyun.com/",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "国内",
+      "新用户赠送"
+    ]
+  },
+  {
+    "id": "volcengine-ark",
+    "platform": "火山引擎方舟",
+    "offer": "新用户赠送推理额度 / 限时免费模型（以官网为准）",
+    "howToClaim": "登录火山引擎方舟控制台开通并创建 API Key",
+    "link": "https://console.volcengine.com/ark",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "国内",
+      "新用户赠送"
+    ]
+  },
+  {
+    "id": "gemini-api",
+    "platform": "Google Gemini API / AI Studio",
+    "offer": "提供免费层（免费档有每分钟/每日请求与 token 上限），部分新模型上线初期可免费试用",
+    "howToClaim": "用 Google 账号登录 AI Studio，创建 API Key 即可",
+    "link": "https://aistudio.google.com/apikey",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "unknown",
+    "lastChecked": null,
+    "changed": false,
+    "changeNote": "",
+    "verified": false,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "免费层"
+    ]
+  },
+  {
+    "id": "mistral",
+    "platform": "Mistral AI (La Plateforme)",
+    "offer": "免费实验层（Free tier），有速率限制",
+    "howToClaim": "注册后在控制台创建 API Key",
+    "link": "https://console.mistral.ai/",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "unknown",
+    "lastChecked": null,
+    "changed": false,
+    "changeNote": "",
+    "verified": false,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "免费层"
+    ]
+  },
+  {
+    "id": "cohere",
+    "platform": "Cohere",
+    "offer": "Trial API Key 提供免费试用额度（有速率限制）",
+    "howToClaim": "注册后在 Dashboard 创建 Trial Key",
+    "link": "https://dashboard.cohere.com/api-keys",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "unknown",
+    "lastChecked": null,
+    "changed": false,
+    "changeNote": "",
+    "verified": false,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "试用额度"
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+---
+interface Props {
+  highlights: string[];
+}
+const { highlights } = Astro.props;
+---
+
+{
+  highlights.length > 0 && (
+    <section class="card brief">
+      <h2>📌 今日速览</h2>
+      <ol>
+        {highlights.map((h) => (
+          <li>{h}</li>
+        ))}
+      </ol>
+    </section>
+  )
+}

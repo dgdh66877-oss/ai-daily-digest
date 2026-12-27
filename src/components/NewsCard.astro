@@ -1,0 +1,52 @@
+---
+import { CATEGORY_LABELS } from '../../scripts/lib/types';
+import type { NewsItem } from '../../scripts/lib/types';
+import { formatDateTime } from '../lib/format';
+
+interface Props {
+  item: NewsItem;
+}
+const { item } = Astro.props;
+const catLabel = CATEGORY_LABELS[item.category] ?? '其他';
+const time = formatDateTime(item.publishedAt ?? item.fetchedAt);
+const searchText = [item.titleZh, item.title, item.summary, item.source].join(' ').toLowerCase();
+---
+
+<article
+  class="card news-item"
+  data-news-item
+  data-category={item.category}
+  data-source={item.sourceId}
+  data-text={searchText}
+>
+  <div class="top">
+    <span class={`badge badge-${item.category}`}>{catLabel}</span>
+    {
+      item.lang === 'en' && (
+        <span class="badge badge-outline">{item.translated ? '译文' : '英文原文'}</span>
+      )
+    }
+  </div>
+  <h3>
+    <a href={item.url} target="_blank" rel="noopener noreferrer">{item.titleZh || item.title}</a>
+  </h3>
+  <p class="summary">{item.summary}</p>
+  <div class="foot">
+    <span>{item.source}</span>
+    {time && <span>{time}</span>}
+    <a href={item.url} target="_blank" rel="noopener noreferrer">原文 ↗</a>
+  </div>
+  {
+    item.alsoReportedBy.length > 0 && (
+      <p class="also">
+        另有 {item.alsoReportedBy.length} 家报道：
+        {item.alsoReportedBy.slice(0, 4).map((s, i) => (
+          <>
+            {i > 0 && '、'}
+            <a href={s.url} target="_blank" rel="noopener noreferrer">{s.source}</a>
+          </>
+        ))}
+      </p>
+    )
+  }
+</article>

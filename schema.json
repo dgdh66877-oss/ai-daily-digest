@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-daily-digest.local/schema.json",
+  "title": "AI 每日速览 · 数据契约",
+  "description": "Codex 采集脚本产出的 data/*.json 必须符合本契约；Claude Code 前端按本契约读取。字段变更须同步修改本文件并通知对方。",
+  "files": {
+    "data/deals.json": {
+      "description": "免费额度 / 薅 token 活动列表（全量最新快照），按 官方(active→ending→unknown→expired) 在前、社区 在后 排序",
+      "type": "array",
+      "items": { "$ref": "#/$defs/Deal" }
+    },
+    "data/YYYY-MM-DD.json": {
+      "description": "某一期的每日资讯汇总，日期按北京时间（Asia/Shanghai），文件名如 data/2026-12-27.json",
+      "$ref": "#/$defs/Digest"
+    },
+    "data/index.json": {
+      "description": "归档索引，dates 按日期倒序",
+      "$ref": "#/$defs/Index"
+    }
+  },
+  "$defs": {
+    "NewsItem": {
+      "title": "一条资讯",
+      "type": "object",
+      "required": [
+        "id", "title", "titleZh", "translated", "summary", "summaryBy",
+        "url", "sourceId", "source", "lang", "category",
+        "publishedAt", "fetchedAt", "score", "alsoReportedBy"
+      ],
+      "properties": {
+        "id": { "type": "string", "description": "稳定唯一 ID（URL 归一化 + 标题哈希）" },
+        "title": { "type": "string", "description": "原文标题" },
+        "titleZh": { "type": "string", "description": "中文标题；英文源已翻译时为译文，否则为原文标题" },
+        "translated": { "type": "boolean", "description": "英文源是否已翻译成中文（中文源恒为 false）" },
+        "summary": { "type": "string", "description": "中文摘要（LLM 生成）或原文截取（兜底）" },
+        "summaryBy": { "type": "string", "enum": ["llm", "extract"], "description": "摘要来源：llm=模型生成，extract=原文截取兜底" },
+        "url": { "type": "string", "format": "uri", "description": "原文链接" },
+        "sourceId": { "type": "string", "description": "来源 ID，对应 config/sources.yaml 的 id" },
+        "source": { "type": "string", "description": "来源显示名" },
+        "lang": { "type": "string", "enum": ["zh", "en"], "description": "原文语言" },
+        "category": {
+          "type": "string",
+          "enum": ["model", "product", "research", "industry", "tool", "other"],
+          "description": "分类：模型发布 / 产品应用 / 研究论文 / 行业动态 / 工具开源 / 其他"
+        },
+        "publishedAt": { "type": ["string", "null"], "format": "date-time", "description": "原文发布时间（ISO 8601），未知为 null" },
+        "fetchedAt": { "type": "string", "format": "date-time", "description": "采集时间（ISO 8601）" },
+        "score": { "type": "number", "description": "热度分，用于排序与挑选今日速览" },
+        "alsoReportedBy": {
+          "type": "array",
+          "description": "同一事件被其他来源报道时合并到这里",
+          "items": {
+            "type": "object",
+            "required": ["source", "url"],
+            "properties": {
+              "source": { "type": "string" },
+              "url": { "type": "string", "format": "uri" }
+            }
+          }
+        }
+      }
+    },
+
+    "Deal": {
+      "title": "一个免费额度 / 活动条目",
+      "type": "object",
+      "required": [
+        "id", "platform", "offer", "howToClaim", "link", "kind",
+        "expiresAt", "status", "lastChecked", "changed", "changeNote",
+        "verified", "sourceNote", "tags"
+      ],
+      "properties": {
+        "id": { "type": "string", "description": "稳定唯一 ID，官方条目对应 config/promos.yaml 的 id，社区条目为 <社区源id>-<哈希或帖子id>" },
+        "platform": { "type": "string", "description": "平台名，如 Groq、智谱 BigModel" },
+        "offer": { "type": "string", "description": "送什么 / 免费额度说明（中文）" },
+        "howToClaim": { "type": "string", "description": "领取方式（中文），可为空字符串" },
+        "link": { "type": "string", "format": "uri", "description": "领取 / 查看链接" },
+        "kind": { "type": "string", "enum": ["official", "community"], "description": "official=官方页面；community=社区汇总/帖子" },
+        "expiresAt": { "type": ["string", "null"], "format": "date-time", "description": "截止时间（ISO 8601），长期有效或未知为 null" },
+        "status": {
+          "type": "string",
+          "enum": ["active", "ending", "expired", "unknown"],
+          "description": "可领 / 即将截止（7 天内到期）/ 已结束 / 待确认（页面抓取失败）"
+        },
+        "lastChecked": { "type": ["string", "null"], "format": "date-time", "description": "最后一次成功抓取该页面/源的时间，从未成功为 null" },
+        "changed": { "type": "boolean", "description": "监控页面内容与上次快照相比是否有变化" },
+        "changeNote": { "type": "string", "description": "变化提示文案，无变化为空字符串" },
+        "verified": { "type": "boolean", "description": "本次抓取是否成功验证到来源页面" },
+        "sourceNote": { "type": "string", "description": "来源说明 / 免责提示" },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "标签，如 [\"海外\", \"免费层\"]" }
+      }
+    },
+
+    "Digest": {
+      "title": "每日资讯汇总",
+      "type": "object",
+      "required": ["date", "generatedAt", "highlights", "items", "deals", "stats", "llm"],
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "期号日期（北京时间），与文件名一致" },
+        "generatedAt": { "type": "string", "format": "date-time", "description": "生成时间（ISO 8601）" },
+        "highlights": { "type": "array", "items": { "type": "string" }, "description": "今日速览 3~5 条，每条一句话中文" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/NewsItem" }, "description": "去重合并、排序后的资讯列表" },
+        "deals": { "type": "array", "items": { "$ref": "#/$defs/Deal" }, "description": "当日 deals.json 的快照" },
+        "stats": {
+          "type": "object",
+          "required": ["sourcesOk", "sourcesFailed", "failedSources", "rawCount", "itemCount"],
+          "properties": {
+            "sourcesOk": { "type": "integer", "minimum": 0, "description": "抓取成功的资讯源数" },
+            "sourcesFailed": { "type": "integer", "minimum": 0, "description": "抓取失败的资讯源数" },
+            "failedSources": { "type": "array", "items": { "type": "string" }, "description": "失败的源名称列表" },
+            "rawCount": { "type": "integer", "minimum": 0, "description": "去重前的原始条数" },
+            "itemCount": { "type": "integer", "minimum": 0, "description": "最终保留条数（= items.length）" }
+          }
+        },
+        "llm": {
+          "type": "object",
+          "required": ["enabled", "model", "note"],
+          "properties": {
+            "enabled": { "type": "boolean", "description": "本次是否成功启用摘要模型" },
+            "model": { "type": ["string", "null"], "description": "使用的模型名，未启用为 null" },
+            "note": { "type": "string", "description": "摘要方式说明，页面直接展示" }
+          }
+        }
+      }
+    },
+
+    "Index": {
+      "title": "归档索引",
+      "type": "object",
+      "required": ["dates", "updatedAt"],
+      "properties": {
+        "dates": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "description": "所有已生成的期号，倒序（最新在前）"
+        },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "最后更新时间（ISO 8601）" }
+      }
+    }
+  }
+}
