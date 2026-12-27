@@ -1,5 +1,24 @@
 [
   {
+    "id": "gemini-api",
+    "platform": "Google Gemini API / AI Studio",
+    "offer": "提供免费层（免费档有每分钟/每日请求与 token 上限），部分新模型上线初期可免费试用",
+    "howToClaim": "用 Google 账号登录 AI Studio，创建 API Key 即可",
+    "link": "https://aistudio.google.com/apikey",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "免费层"
+    ]
+  },
+  {
     "id": "groq",
     "platform": "Groq",
     "offer": "免费层可调用 Llama / Qwen / Whisper 等开源模型，有速率与每日请求限制",
@@ -8,7 +27,7 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
     "verified": true,
@@ -27,7 +46,7 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
     "verified": true,
@@ -35,6 +54,44 @@
     "tags": [
       "海外",
       "免费模型"
+    ]
+  },
+  {
+    "id": "mistral",
+    "platform": "Mistral AI (La Plateforme)",
+    "offer": "免费实验层（Free tier），有速率限制",
+    "howToClaim": "注册后在控制台创建 API Key",
+    "link": "https://console.mistral.ai/",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "免费层"
+    ]
+  },
+  {
+    "id": "cohere",
+    "platform": "Cohere",
+    "offer": "Trial API Key 提供免费试用额度（有速率限制）",
+    "howToClaim": "注册后在 Dashboard 创建 Trial Key",
+    "link": "https://dashboard.cohere.com/api-keys",
+    "kind": "official",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "tags": [
+      "海外",
+      "试用额度"
     ]
   },
   {
@@ -46,7 +103,7 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
     "verified": true,
@@ -65,7 +122,7 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
     "verified": true,
@@ -84,7 +141,7 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
     "verified": true,
@@ -103,9 +160,9 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
-    "changed": false,
-    "changeNote": "",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": true,
+    "changeNote": "监控页面内容与上次快照不同，可能有新活动或规则变化，请点开确认",
     "verified": true,
     "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
     "tags": [
@@ -122,7 +179,7 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
     "verified": true,
@@ -140,7 +197,7 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
     "verified": true,
@@ -159,9 +216,9 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
-    "changed": false,
-    "changeNote": "",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": true,
+    "changeNote": "监控页面内容与上次快照不同，可能有新活动或规则变化，请点开确认",
     "verified": true,
     "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
     "tags": [
@@ -178,9 +235,9 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
-    "changed": false,
-    "changeNote": "",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": true,
+    "changeNote": "监控页面内容与上次快照不同，可能有新活动或规则变化，请点开确认",
     "verified": true,
     "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
     "tags": [
@@ -197,9 +254,9 @@
     "kind": "official",
     "expiresAt": null,
     "status": "active",
-    "lastChecked": "2026-12-27T07:35:43.594Z",
-    "changed": false,
-    "changeNote": "",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": true,
+    "changeNote": "监控页面内容与上次快照不同，可能有新活动或规则变化，请点开确认",
     "verified": true,
     "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
     "tags": [
@@ -208,60 +265,147 @@
     ]
   },
   {
-    "id": "gemini-api",
-    "platform": "Google Gemini API / AI Studio",
-    "offer": "提供免费层（免费档有每分钟/每日请求与 token 上限），部分新模型上线初期可免费试用",
-    "howToClaim": "用 Google 账号登录 AI Studio，创建 API Key 即可",
-    "link": "https://aistudio.google.com/apikey",
-    "kind": "official",
+    "id": "community-gh-list-493727d6",
+    "platform": "Groq",
+    "offer": "社区整理：12 个免费模型（如 Distil Whisper Large v3、Gemma 2 9B Instruct）",
+    "howToClaim": "详见社区列表或该平台官网",
+    "link": "https://console.groq.com",
+    "kind": "community",
     "expiresAt": null,
-    "status": "unknown",
-    "lastChecked": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
-    "verified": false,
-    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "verified": true,
+    "sourceNote": "来自社区汇总「GitHub 社区汇总 free-llm-api-resources」，未逐条核实，以平台官方为准",
     "tags": [
-      "海外",
-      "免费层"
+      "社区整理"
     ]
   },
   {
-    "id": "mistral",
-    "platform": "Mistral AI (La Plateforme)",
-    "offer": "免费实验层（Free tier），有速率限制",
-    "howToClaim": "注册后在控制台创建 API Key",
-    "link": "https://console.mistral.ai/",
-    "kind": "official",
+    "id": "community-gh-list-eb70c3bc",
+    "platform": "OpenRouter",
+    "offer": "社区整理：13 个免费模型（如 Gemma 2 9B Instruct、Gemma 7B Instruct）",
+    "howToClaim": "详见社区列表或该平台官网",
+    "link": "https://openrouter.ai",
+    "kind": "community",
     "expiresAt": null,
-    "status": "unknown",
-    "lastChecked": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
-    "verified": false,
-    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "verified": true,
+    "sourceNote": "来自社区汇总「GitHub 社区汇总 free-llm-api-resources」，未逐条核实，以平台官方为准",
     "tags": [
-      "海外",
-      "免费层"
+      "社区整理"
     ]
   },
   {
-    "id": "cohere",
+    "id": "community-gh-list-ad3cef61",
+    "platform": "Google AI Studio",
+    "offer": "社区整理：4 个免费模型（如 Gemini 1.5 Flash、Gemini 1.5 Pro）",
+    "howToClaim": "详见社区列表或该平台官网",
+    "link": "https://aistudio.google.com",
+    "kind": "community",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自社区汇总「GitHub 社区汇总 free-llm-api-resources」，未逐条核实，以平台官方为准",
+    "tags": [
+      "社区整理"
+    ]
+  },
+  {
+    "id": "community-gh-list-f129e03a",
+    "platform": "Embeddings are available in UK/CH/EEA/EU",
+    "offer": "社区整理：3 个免费模型（如 text-embedding-004、embedding-001）",
+    "howToClaim": "详见社区列表或该平台官网",
+    "link": "https://github.com/jtig37/free-llm-api-resources",
+    "kind": "community",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自社区汇总「GitHub 社区汇总 free-llm-api-resources」，未逐条核实，以平台官方为准",
+    "tags": [
+      "社区整理"
+    ]
+  },
+  {
+    "id": "community-gh-list-e39780fa",
     "platform": "Cohere",
-    "offer": "Trial API Key 提供免费试用额度（有速率限制）",
-    "howToClaim": "注册后在 Dashboard 创建 Trial Key",
-    "link": "https://dashboard.cohere.com/api-keys",
-    "kind": "official",
+    "offer": "社区整理：3 个免费模型（如 Command-R、Command-R+）",
+    "howToClaim": "详见社区列表或该平台官网",
+    "link": "https://cohere.com",
+    "kind": "community",
     "expiresAt": null,
-    "status": "unknown",
-    "lastChecked": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
     "changed": false,
     "changeNote": "",
-    "verified": false,
-    "sourceNote": "来自官方页面，领取前请以官方最新信息为准",
+    "verified": true,
+    "sourceNote": "来自社区汇总「GitHub 社区汇总 free-llm-api-resources」，未逐条核实，以平台官方为准",
     "tags": [
-      "海外",
-      "试用额度"
+      "社区整理"
+    ]
+  },
+  {
+    "id": "community-gh-list-a39a3201",
+    "platform": "Hyperbolic (Free Testing Period)",
+    "offer": "社区整理：6 个免费模型（如 Llama 3 70B Instruct、Hermes 3 Llama 3.1 70B）",
+    "howToClaim": "详见社区列表或该平台官网",
+    "link": "https://app.hyperbolic.xyz/",
+    "kind": "community",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自社区汇总「GitHub 社区汇总 free-llm-api-resources」，未逐条核实，以平台官方为准",
+    "tags": [
+      "社区整理"
+    ]
+  },
+  {
+    "id": "community-gh-list-c78a69aa",
+    "platform": "OVH AI Endpoints (Free Alpha)",
+    "offer": "社区整理：7 个免费模型（如 CodeLlama 13B Instruct、Llama 2 13B Chat）",
+    "howToClaim": "详见社区列表或该平台官网",
+    "link": "https://endpoints.ai.cloud.ovh.net/",
+    "kind": "community",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自社区汇总「GitHub 社区汇总 free-llm-api-resources」，未逐条核实，以平台官方为准",
+    "tags": [
+      "社区整理"
+    ]
+  },
+  {
+    "id": "community-gh-list-29844a06",
+    "platform": "Cloudflare Workers AI",
+    "offer": "社区整理：38 个免费模型（如 Deepseek Coder 6.7B Base (AWQ)、Deepseek Coder 6.7B Instruct (AWQ)）",
+    "howToClaim": "详见社区列表或该平台官网",
+    "link": "https://developers.cloudflare.com/workers-ai",
+    "kind": "community",
+    "expiresAt": null,
+    "status": "active",
+    "lastChecked": "2026-12-27T08:39:34.342Z",
+    "changed": false,
+    "changeNote": "",
+    "verified": true,
+    "sourceNote": "来自社区汇总「GitHub 社区汇总 free-llm-api-resources」，未逐条核实，以平台官方为准",
+    "tags": [
+      "社区整理"
     ]
   }
 ]
