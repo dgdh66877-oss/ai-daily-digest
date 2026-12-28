@@ -2,6 +2,7 @@
 import { CATEGORY_LABELS } from '../../scripts/lib/types';
 import type { NewsItem } from '../../scripts/lib/types';
 import { formatDateTime } from '../lib/format';
+import { safeExternalUrl } from '../lib/url';
 
 interface Props {
   item: NewsItem;
@@ -9,6 +10,11 @@ interface Props {
 const { item } = Astro.props;
 const catLabel = CATEGORY_LABELS[item.category] ?? '其他';
 const time = formatDateTime(item.publishedAt ?? item.fetchedAt);
+const safeUrl = safeExternalUrl(item.url);
+const safeAlso = item.alsoReportedBy.slice(0, 4).map((s) => ({
+  source: s.source,
+  url: safeExternalUrl(s.url),
+}));
 const searchText = [item.titleZh, item.title, item.summary, item.source].join(' ').toLowerCase();
 ---
 
@@ -28,22 +34,32 @@ const searchText = [item.titleZh, item.title, item.summary, item.source].join(' 
     }
   </div>
   <h3>
-    <a href={item.url} target="_blank" rel="noopener noreferrer">{item.titleZh || item.title}</a>
+    {
+      safeUrl ? (
+        <a href={safeUrl} target="_blank" rel="noopener noreferrer">{item.titleZh || item.title}</a>
+      ) : (
+        <span>{item.titleZh || item.title}</span>
+      )
+    }
   </h3>
   <p class="summary">{item.summary}</p>
   <div class="foot">
     <span>{item.source}</span>
     {time && <span>{time}</span>}
-    <a href={item.url} target="_blank" rel="noopener noreferrer">原文 ↗</a>
+    {safeUrl && <a href={safeUrl} target="_blank" rel="noopener noreferrer">原文 ↗</a>}
   </div>
   {
     item.alsoReportedBy.length > 0 && (
       <p class="also">
         另有 {item.alsoReportedBy.length} 家报道：
-        {item.alsoReportedBy.slice(0, 4).map((s, i) => (
+        {safeAlso.map((s, i) => (
           <>
             {i > 0 && '、'}
-            <a href={s.url} target="_blank" rel="noopener noreferrer">{s.source}</a>
+            {s.url ? (
+              <a href={s.url} target="_blank" rel="noopener noreferrer">{s.source}</a>
+            ) : (
+              <span>{s.source}</span>
+            )}
           </>
         ))}
       </p>

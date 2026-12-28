@@ -1,15 +1,14 @@
 ---
 import Layout from '../../components/Layout.astro';
-import { listDates, loadDigest } from '../../lib/data';
+import { loadReadableDigests } from '../../lib/data';
 import { weekdayZh } from '../../lib/format';
 import { withBase } from '../../lib/url';
 
-const entries = listDates()
-  .map((date) => {
-    const d = loadDigest(date);
-    return { date, count: d?.items.length ?? 0, highlight: d?.highlights?.[0] ?? '' };
-  })
-  .filter((e) => e.count > 0);
+const entries = loadReadableDigests().map((d) => ({
+  date: d.date,
+  count: d.items.length,
+  highlight: d.highlights?.[0] ?? '',
+}));
 ---
 
 <Layout title="归档 · AI 每日速览" active="archive">

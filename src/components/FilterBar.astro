@@ -8,10 +8,10 @@ const { categories, sources } = Astro.props;
 
 <div class="filter-bar">
   <div class="cats" role="group" aria-label="按分类筛选">
-    <button class="chip active" data-cat="all">全部</button>
+    <button class="chip active" type="button" data-cat="all" aria-pressed="true">全部</button>
     {
       categories.map((c) => (
-        <button class="chip" data-cat={c.value}>
+        <button class="chip" type="button" data-cat={c.value} aria-pressed="false">
           {c.label} <span class="n">{c.count}</span>
         </button>
       ))
@@ -25,7 +25,7 @@ const { categories, sources } = Astro.props;
     <input id="search-input" type="search" placeholder="搜索标题/摘要…" aria-label="搜索" />
   </div>
 </div>
-<p class="filter-count" id="filter-count"></p>
+<p class="filter-count" id="filter-count" role="status" aria-live="polite" aria-atomic="true"></p>
 
 <script>
   const list = document.getElementById('news-list');
@@ -55,8 +55,12 @@ const { categories, sources } = Astro.props;
 
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
+        chips.forEach((c) => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed', 'false');
+        });
         chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
         state.cat = chip.dataset.cat ?? 'all';
         apply();
       });

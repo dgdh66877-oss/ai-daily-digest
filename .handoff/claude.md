@@ -39,4 +39,24 @@
   - `gemini -m gemini-3.5-flash-lite -p "…" --approval-mode plan -o text`（限定 2 个文件）→ `exit=0`，返回「未发现问题。」
 - 备注：Gemini 免费档限额较紧，后续派活须限定具体文件；深度评审优先用 Codex
 
+---
+
+## 2026-12-28 · 修复 Codex 评审报出的 7 个前端问题
+
+- 状态：完成
+- 改动：
+  - `src/lib/url.ts`：新增 `safeExternalUrl()`（仅放行 `http:` / `https:`）
+  - `src/components/NewsCard.astro`、`src/components/PromoCard.astro`：外链走 `safeExternalUrl()`；社区活动 `active` 状态显示「社区线索」和「来源抓取 时间 / 尚未抓取来源」（官方仍显示「上次验证」）
+  - `src/lib/data.ts`：新增 `loadReadableDigests()`（去重并跳过不可读期刊），`latestDigest()` 改为跳过缺失/损坏文件
+  - `src/pages/archive/index.astro`、`src/pages/archive/[date].astro`：统一基于 `loadReadableDigests()` 生成归档列表与上下期分页，保留零资讯期
+  - `src/components/FilterBar.astro`：筛选按钮补 `type="button"` 与 `aria-pressed`，`#filter-count` 补 `role="status"`、`aria-live="polite"`、`aria-atomic="true"`
+  - `src/styles/global.css`：浅色 `--text-3: #636b78`（白底 5.38:1）、深色 `--text-3: #9098a8`（卡片底 6.00:1），新增 `--accent-contrast` 用于 `.chip.active`（浅色 5.17:1、深色 7.32:1），`.promo-grid` 改为 `minmax(min(100%, 300px), 1fr)`
+  - 更新 `HANDOFF.md`（移至最近完成，清除已知阻塞中对应项）
+- 验证：
+  - `npm run build` → 4 page(s) built，通过
+  - `npm test` → 24/24 passed
+  - 产物核对：8 张社区卡显示「社区线索 / 来源抓取」、14 张官方卡保留「上次验证」、`aria-pressed` 与 `role="status"` 已输出、无不安全 `href` 协议、CSS 已编译出 `minmax(min(100%,300px),1fr)`
+- 备注：未在真实浏览器或屏幕阅读器中实测
+
+
 

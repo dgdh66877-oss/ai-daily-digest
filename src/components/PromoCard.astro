@@ -1,6 +1,7 @@
 ---
 import type { Deal, DealStatus } from '../../scripts/lib/types';
 import { formatDateTime } from '../lib/format';
+import { safeExternalUrl } from '../lib/url';
 
 interface Props {
   promo: Deal;
@@ -13,15 +14,22 @@ const statusMap: Record<DealStatus, { label: string; cls: string }> = {
   expired: { label: '已结束', cls: 'badge-gray' },
   unknown: { label: '待确认', cls: 'badge-gray' },
 };
-const st = statusMap[promo.status] ?? statusMap.unknown;
+const isCommunity = promo.kind === 'community';
+const st = isCommunity && promo.status === 'active'
+  ? { label: '社区线索', cls: 'badge-gray' }
+  : statusMap[promo.status] ?? statusMap.unknown;
 const checked = formatDateTime(promo.lastChecked);
+const checkedLabel = checked
+  ? `${isCommunity ? '来源抓取' : '上次验证'} ${checked}`
+  : (isCommunity ? '尚未抓取来源' : '尚未成功验证');
+const safeLink = safeExternalUrl(promo.link);
 ---
 
 <article class="card promo-card" data-status={promo.status}>
   <div class="head">
     <h3>{promo.platform}</h3>
     <span class={`badge ${st.cls}`}>{st.label}</span>
-    <span class="badge badge-outline">{promo.kind === 'official' ? '官方' : '社区'}</span>
+    <span class="badge badge-outline">{isCommunity ? '社区' : '官方'}</span>
     {promo.changed && <span class="badge badge-yellow">有更新</span>}
   </div>
   <p class="offer">{promo.offer}</p>
@@ -41,10 +49,16 @@ const checked = formatDateTime(promo.lastChecked);
     )
   }
   <div class="foot">
-    <span>{checked ? `上次验证 ${checked}` : '尚未成功验证'}</span>
-    <a href={promo.link} target="_blank" rel="noopener noreferrer">
-      {promo.kind === 'official' ? '去领取 ↗' : '查看来源 ↗'}
-    </a>
+    <span>{checkedLabel}</span>
+    {
+      safeLink ? (
+        <a href={safeLink} target="_blank" rel="noopener noreferrer">
+          {isCommunity ? '查看来源 ↗' : '去领取 ↗'}
+        </a>
+      ) : (
+        <span>暂无有效链接</span>
+      )
+    }
   </div>
   <p class="note">{promo.sourceNote}</p>
 </article>

@@ -21,9 +21,24 @@ export function loadDigest(date: string): Digest | null {
   return readJson<Digest | null>(`${date}.json`, null);
 }
 
+export function loadReadableDigests(): Digest[] {
+  const seen = new Set<string>();
+  const out: Digest[] = [];
+  for (const date of listDates()) {
+    if (seen.has(date)) continue;
+    seen.add(date);
+    const d = loadDigest(date);
+    if (d) out.push(d);
+  }
+  return out;
+}
+
 export function latestDigest(): Digest | null {
-  const dates = listDates();
-  return dates.length ? loadDigest(dates[0]) : null;
+  for (const date of listDates()) {
+    const d = loadDigest(date);
+    if (d) return d;
+  }
+  return null;
 }
 
 export function loadDeals(): Deal[] {
