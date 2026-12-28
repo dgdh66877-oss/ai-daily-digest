@@ -8,11 +8,16 @@
 
 ## 协作约定
 
-本项目由 **Codex**（采集脚本 + 定时任务）与 **Claude Code**（前端页面）协作，通过 `data/*.json` 解耦：
+本项目由多个 AI 协作开发，通过共享文件与 `data/*.json` 解耦（各家对话框互不相通，不要指望自动同步聊天记录）：
 
-- [`PLAN.md`](./PLAN.md) — 整体方案、技术栈、分工、页面结构
+- [`AGENTS.md`](./AGENTS.md) — **协作规则（唯一真相源）**：分工、目录归属、交接格式、权限档位、铁律
+- [`HANDOFF.md`](./HANDOFF.md) — 任务看板：当前任务、占用登记、最近完成（只有总指挥能写）
+- [`.handoff/`](./.handoff/) — 各 agent 的追加式工作日志
+- [`PLAN.md`](./PLAN.md) — 整体方案、技术栈、页面结构
 - [`TODO.md`](./TODO.md) — 任务清单（谁做什么）
 - [`schema.json`](./schema.json) — 数据格式契约（`data/deals.json`、`data/YYYY-MM-DD.json`、`data/index.json`）
+
+入口文件：Codex 自动读 `AGENTS.md`；Claude Code 读 [`CLAUDE.md`](./CLAUDE.md)；Gemini CLI 读 [`GEMINI.md`](./GEMINI.md)。后两者只指向 `AGENTS.md`，改规则只改 `AGENTS.md`。
 
 ## 快速开始（本地）
 
