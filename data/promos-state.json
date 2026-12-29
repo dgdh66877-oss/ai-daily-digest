@@ -1,62 +1,62 @@
 {
   "groq": {
     "hash": "6532298354f4493b",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "openrouter-free": {
     "hash": "91308a5f9fa2ae90",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "cloudflare-workers-ai": {
     "hash": "69f5d96e13912dbb",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "github-models": {
     "hash": "c99f5c56b9597ac8",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "together": {
     "hash": "c350ea31528bcfdb",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "cerebras": {
     "hash": "0848dcaa37e7f231",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "deepseek": {
     "hash": "e4555ee4333b9293",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "zhipu": {
-    "hash": "7fc9b3d11ce91e13",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "hash": "a13b58709cebf5f4",
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "siliconflow": {
-    "hash": "8eaf5e639c89e692",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "hash": "f978c14614a4f14d",
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "aliyun-bailian": {
-    "hash": "01085037ed588ad4",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "hash": "e3b0b1c882b63bd9",
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "volcengine-ark": {
-    "hash": "88cc28f5fa8fe48e",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "hash": "c4d5cf2b9cc22748",
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "gemini-api": {
-    "hash": "f141e37bbbe596ba",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "hash": "7033b57ca7922502",
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "mistral": {
-    "hash": "890dcac9f1bb15b2",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "hash": "51732ba430416b5f",
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "cohere": {
-    "hash": "b158500e760b0c7a",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "hash": "6dbc82931c44a61c",
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   },
   "community-gh-list": {
     "hash": "c0847ef6179ead71",
-    "checkedAt": "2026-12-28T09:02:24.188Z"
+    "checkedAt": "2026-12-29T01:13:49.992Z"
   }
 }
